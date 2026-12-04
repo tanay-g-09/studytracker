@@ -1,21 +1,70 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>StudyTracker</title>
     <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-    <h2>StudyTracker</h2>
+    <header>
+        <h1>StudyTracker</h1>
+    </header>
 
-    <div id="timerDisplay">00:00:00</div>
+    <main>
+        <section class="session" aria-label="Study session">
+            <div id="timerDisplay" role="timer" aria-live="off">00:00:00</div>
+            <p id="statusText" aria-live="polite">Loading…</p>
 
-    <button id="startButton">Start Study</button>
-    <button id="stopButton">Stop Study</button>
+            <div class="buttons">
+                <button id="startButton" class="primary" type="button">Start Study</button>
+                <button id="stopButton" type="button">Stop Study</button>
+            </div>
+        </section>
 
-    <h3>Today's Summary</h3>
-    <ul id="websiteList"></ul>
+        <section aria-labelledby="overviewHeading">
+            <h2 id="overviewHeading">Overview</h2>
+            <dl class="stats">
+                <div><dt>Today</dt><dd id="todayTotal">–</dd></div>
+                <div><dt>Last 7 days</dt><dd id="weekTotal">–</dd></div>
+                <div><dt>Avg / day</dt><dd id="dailyAverage">–</dd></div>
+            </dl>
+            <p id="consistencyText" class="note"></p>
+        </section>
 
-    <script src="popup.js"></script>
+        <section aria-labelledby="websitesHeading">
+            <div class="row">
+                <h2 id="websitesHeading">Websites</h2>
+                <label for="rangeSelect" class="visually-hidden">Time range</label>
+                <select id="rangeSelect">
+                    <option value="session">This session</option>
+                    <option value="today">Today</option>
+                    <option value="week">Last 7 days</option>
+                    <option value="all">All time</option>
+                </select>
+            </div>
+            <ul id="websiteList" class="website-list"></ul>
+            <p id="emptyState" class="note" hidden>No website time yet. Start a study session and browse.</p>
+        </section>
+
+        <section aria-labelledby="historyHeading">
+            <h2 id="historyHeading">Recent sessions</h2>
+            <ul id="historyList" class="history-list"></ul>
+            <p id="historyEmpty" class="note" hidden>No finished sessions yet.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="buttons">
+            <button id="exportJsonButton" type="button">Export JSON</button>
+            <button id="exportCsvButton" type="button">Export CSV</button>
+        </div>
+        <p class="note">
+            Counts time while Chrome is in focus and you are not idle. It cannot tell whether
+            you were really studying. Exports list the sites you visited.
+        </p>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
 </body>
 </html>
-
